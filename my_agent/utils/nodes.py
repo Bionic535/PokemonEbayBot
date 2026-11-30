@@ -15,7 +15,7 @@ from my_agent.utils.prompts import build_system_prompt
 logger = logging.getLogger(__name__)
 
 tools_by_name = {tool.name: tool for tool in tools}
-model_with_tools = model.bind_tools(tools)
+model_with_tools = model.bind_tools(tools).with_retry(stop_after_attempt=6)
 
 def get_ebay_token():
     client_id = os.getenv("EBAY_CLIENT_ID")
