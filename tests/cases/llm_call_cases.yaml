@@ -9,7 +9,7 @@
     llm_calls: 0
   expected:
     must_reach: search_ebay_node
-    output_contains: "Scanned eBay"   # or "I found the following items"
+    output_contains: "I found the following items on eBay"
     queries_cleared: true
     queries_searched_min: 1
     min_llm_calls: 1
@@ -28,7 +28,7 @@
     llm_calls: 0
   expected:
     must_reach: search_ebay_node
-    output_contains: "Scanned eBay"
+    output_contains: "I found the following items on eBay"
     queries_searched_min: 2
     queries_cleared: true
     min_llm_calls: 2

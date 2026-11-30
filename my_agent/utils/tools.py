@@ -68,7 +68,7 @@ def scanEbay(queries: list[QuerySpec], token: str) -> str:
             query_string += f" {query.get('Grade_Company')} {query.get('Grade')}"
         params = {
             "q": query_string,
-            "limit": 1,
+            "limit": 3,
             "filter": f"price:[{min_price}..{max_price}],priceCurrency:AUD",
         }
         response = requests.get(base_url, headers=headers, params=params, timeout=30)
