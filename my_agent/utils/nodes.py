@@ -79,11 +79,14 @@ def search_ebay_node(state: MainState):
 
     return {
         "messages": [
-            AIMessage(content=f"I found the following items on eBay: {items}")
+            AIMessage(
+                content="I found the following items on eBay",
+                additional_kwargs={"ebay_results": items},
+            )
         ],
         "queries": [],
+        "query": {},
         "can_search": False,
-        "ebay_results": items,
     }
 
 
